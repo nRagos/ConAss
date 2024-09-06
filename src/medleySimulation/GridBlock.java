@@ -31,11 +31,12 @@ public class GridBlock {
 	
 	
 	//Get a block
-	public  boolean get(int threadID) throws InterruptedException {
+	public boolean get(int threadID) throws InterruptedException {
+		synchronized (this){
 		if (isOccupied.get()==threadID) return true; //thread Already in this block
 		if (isOccupied.get()>=0) return false; //space is occupied
 		isOccupied.set(threadID);  //set ID to thread that had block
-		return true;
+		return true;}
 	}
 		
 	

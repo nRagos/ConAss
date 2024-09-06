@@ -43,7 +43,7 @@ public class Swimmer extends Thread {
 	        public int getOrder() {return order;}
 
 	        public  Color getColour() { return colour; }
-	    }  
+	}
 	    private final SwimStroke swimStroke;
 	
 	//Constructor

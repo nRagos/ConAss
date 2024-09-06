@@ -106,6 +106,7 @@ public class MedleySimulation {
 		SwimTeam.stadium = stadiumGrid; //grid shared with class
 		Swimmer.stadium = stadiumGrid; //grid shared with class
 	    peopleLocations = new PeopleLocation[numTeams*SwimTeam.sizeOfTeam]; //four swimmers per team
+
 		teams = new SwimTeam[numTeams];
 		for (int i=0;i<numTeams;i++) {
         	teams[i]=new SwimTeam(i, finishLine, peopleLocations);        	

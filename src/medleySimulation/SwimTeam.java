@@ -6,7 +6,8 @@ import medleySimulation.Swimmer.SwimStroke;
 
 public class SwimTeam extends Thread {
 	
-	public static StadiumGrid stadium; //shared 
+	public static StadiumGrid stadium; //shared
+	public SwimStroke [] strokes={SwimStroke.Backstroke, SwimStroke.Breaststroke, SwimStroke.Butterfly, SwimStroke.Freestyle};
 	private Swimmer [] swimmers;
 	private int teamNo; //team number 
 
@@ -29,10 +30,14 @@ public class SwimTeam extends Thread {
 	
 	
 	public void run() {
-		try {	
+		try {
+			int i=0;
 			for(int s=0;s<sizeOfTeam; s++) { //start swimmer threads
-				swimmers[s].start();
-				
+				while(swimmers[s].getSwimStroke()!=strokes[i]){} //testing spinning
+				if (i<=3) {
+					swimmers[s].start();
+					i++;
+				}
 			}
 			
 			for(int s=0;s<sizeOfTeam; s++) swimmers[s].join();			//don't really need to do this;
