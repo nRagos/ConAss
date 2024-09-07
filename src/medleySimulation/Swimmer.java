@@ -3,15 +3,14 @@
 //Swimmers have one of four possible swim strokes: backstroke, breaststroke, butterfly and freestyle
 package medleySimulation;
 
-import java.awt.Color;
-
+import java.awt.*;
 import java.util.Random;
-
 
 
 public class Swimmer extends Thread {
 	
-	public static StadiumGrid stadium; //shared 
+	public static StadiumGrid stadium; //shared
+//	public static CountDownLatch latch;
 	private FinishCounter finish; //shared
 	
 		
@@ -94,7 +93,7 @@ public class Swimmer extends Thread {
 			currentBlock=stadium.moveTowards(currentBlock,x_st,y_st,myLocation); //head toward starting block
 		//	System.out.println("Thread "+this.ID + " moved toward start to position: " + currentBlock.getX()  + " " +currentBlock.getY() );
 		}
-	System.out.println("-----------Thread "+this.ID + " at start " + currentBlock.getX()  + " " +currentBlock.getY() );
+	System.out.println("-----------Thread "+this.swimStroke+" "+this.ID + " at start " + currentBlock.getX()  + " " +currentBlock.getY() );
 	}
 	
 	//!!!You do not need to change the method below!!!
@@ -140,6 +139,7 @@ public class Swimmer extends Thread {
 		try {
 			
 			//Swimmer arrives
+//			latch.await();
 			sleep(movingSpeed+(rand.nextInt(10))); //arriving takes a while
 			myLocation.setArrived();
 			enterStadium();	
