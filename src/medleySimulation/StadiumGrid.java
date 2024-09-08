@@ -10,7 +10,7 @@ public class StadiumGrid {
 	private final int y; //maximum y value
 	public  static int start_y; // where the starting blocks are 
 	
-	private GridBlock entrance; //hard coded entrance
+	private final GridBlock entrance; //hard coded entrance
 	
 	private GridBlock startingBlocks[]; //hard coded starting blocks
 	private final static int minX =5;//minimum x dimension
@@ -67,12 +67,13 @@ public class StadiumGrid {
 	
 	
 	//a person enters the stadium
-	public synchronized GridBlock enterStadium(PeopleLocation myLocation) throws InterruptedException  {
-				while(!(entrance.get(myLocation.getID()))) { }//wait at entrace until entrance is free - spinning, not good
+	public GridBlock enterStadium(PeopleLocation myLocation) throws InterruptedException  {
+			synchronized (this) {
+				while (!(entrance.get(myLocation.getID()))) {}//wait at entrace until entrance is free - spinning, not good
 				myLocation.setLocation(entrance);
 				myLocation.setInStadium(true);
 				return entrance;
-			
+			}
 	}
 	
 	//returns starting block for a team (the lane)

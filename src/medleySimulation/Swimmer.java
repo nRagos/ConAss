@@ -5,15 +5,16 @@ package medleySimulation;
 
 import java.awt.*;
 import java.util.Random;
+import java.util.concurrent.CountDownLatch;
 
 
 public class Swimmer extends Thread {
 	
 	public static StadiumGrid stadium; //shared
-//	public static CountDownLatch latch;
 	private FinishCounter finish; //shared
-	
-		
+	private CountDownLatch[] latches;
+
+
 	GridBlock currentBlock;
 	private Random rand;
 	private int movingSpeed;
@@ -46,7 +47,7 @@ public class Swimmer extends Thread {
 	    private final SwimStroke swimStroke;
 	
 	//Constructor
-	Swimmer( int ID, int t, PeopleLocation loc, FinishCounter f, int speed, SwimStroke s) {
+	Swimmer( int ID, int t, PeopleLocation loc, FinishCounter f, int speed, SwimStroke s, CountDownLatch[] lat) {
 		this.swimStroke = s;
 		this.ID=ID;
 		movingSpeed=speed; //range of speeds for swimmers
@@ -55,6 +56,7 @@ public class Swimmer extends Thread {
 		start = stadium.returnStartingBlock(team);
 		finish=f;
 		rand=new Random();
+		latches=lat;
 	}
 	
 	//getter
@@ -81,7 +83,7 @@ public class Swimmer extends Thread {
 	//!!!You do not need to change the method below!!!
 	//go to the starting blocks
 	//printlns are left here for help in debugging
-	public void goToStartingBlocks() throws InterruptedException {		
+	public void goToStartingBlocks() throws InterruptedException {
 		int x_st= start.getX();
 		int y_st= start.getY();
 	//System.out.println("Thread "+this.ID + " has start position: " + x_st  + " " +y_st );
@@ -137,15 +139,41 @@ public class Swimmer extends Thread {
 	
 	public void run() {
 		try {
-			
+
 			//Swimmer arrives
 //			latch.await();
 			sleep(movingSpeed+(rand.nextInt(10))); //arriving takes a while
 			myLocation.setArrived();
-			enterStadium();	
-			
+			switch (this.getSwimStroke()){
+				case Backstroke:
+					enterStadium();
+//					goToStartingBlocks();
+					latches[0].countDown();
+					break;
+				case Breaststroke:
+					latches[0].await();
+					enterStadium();
+//					goToStartingBlocks();
+					latches[1].countDown();
+					break;
+				case Butterfly:
+					latches[1].await();
+					enterStadium();
+//					goToStartingBlocks();
+					latches[2].countDown();
+					break;
+				case Freestyle:
+					latches[2].await();
+					enterStadium();
+//					goToStartingBlocks();
+					break;
+			}
+
 			goToStartingBlocks();
-								
+			if (this.getSwimStroke()==SwimStroke.Backstroke) {
+				latches[3].countDown();
+			}
+			latches[3].await();
 			dive(); 
 				
 			swimRace();
@@ -158,7 +186,8 @@ public class Swimmer extends Thread {
 			}
 			
 		} catch (InterruptedException e1) {  //do nothing
-		} 
-	}
+			System.out.println("Problems");
+		}
+    }
 	
 }

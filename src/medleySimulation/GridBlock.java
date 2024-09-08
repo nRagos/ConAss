@@ -54,7 +54,7 @@ public class GridBlock {
 	
 	
 	//is a start block
-	public  boolean isStart() {
+	public boolean isStart() {
 		return isStart;	
 	}
 
