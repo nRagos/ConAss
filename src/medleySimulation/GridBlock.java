@@ -7,7 +7,7 @@ package medleySimulation;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class GridBlock {
+public class GridBlock { //follows java monitor pattern
 	
 	private AtomicInteger isOccupied;
 	

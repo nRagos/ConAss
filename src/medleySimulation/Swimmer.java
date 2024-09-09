@@ -146,17 +146,17 @@ public class Swimmer extends Thread {
 //			latch.await();
 			sleep(movingSpeed+(rand.nextInt(10))); //arriving takes a while
 			myLocation.setArrived();
-			switch (this.getSwimStroke()){
+			switch (this.getSwimStroke()){ //switch statement to order the swimmers as they enter the stadium using latches
 				case Backstroke:
 					enterStadium();
 //					goToStartingBlocks();
 					myTeam.latches[0].countDown();
 					break;
 				case Breaststroke:
-					myTeam.latches[0].await();
+					myTeam.latches[0].await(); //waits for latch of the previous stroke in order to start the next stroke
 					enterStadium();
 //					goToStartingBlocks();
-					myTeam.latches[1].countDown();
+					myTeam.latches[1].countDown();// counts down the current stroke for the next one
 					break;
 				case Butterfly:
 					myTeam.latches[1].await();
@@ -172,12 +172,12 @@ public class Swimmer extends Thread {
 			}
 
 			goToStartingBlocks();
-			if (this.getSwimStroke()==SwimStroke.Backstroke) {
+			if (this.getSwimStroke()==SwimStroke.Backstroke) { //latch to start race when all backstroke swimmers are in place
 				myTeam.latches[3].countDown();
 			}
 			myTeam.latches[3].await();
 
-			synchronized (MedleySimulation.teams[team]){
+			synchronized (MedleySimulation.teams[team]){// ensures the relay system is in place
 			dive();
 			swimRace();
 			}

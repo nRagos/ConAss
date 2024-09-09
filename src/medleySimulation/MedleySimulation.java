@@ -122,7 +122,7 @@ public class MedleySimulation {
 
 		teams = new SwimTeam[numTeams];
 		for (int i=0;i<numTeams;i++) {
-        	teams[i]=new SwimTeam(i, finishLine, peopleLocations, latches);
+        	teams[i]=new SwimTeam(i, finishLine, peopleLocations, latches); // creates teams with all necessary parameters
 		}
 		setupGUI(frameX, frameY);  //Start Panel thread - for drawing animation
 		

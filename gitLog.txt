@@ -1,0 +1,35 @@
+commit 185ebc8717f3f73a445187b0eeae179c39185503
+Author: nRagos <gchetty241@outlook.com>
+Date:   Mon Sep 9 15:51:42 2024 +0200
+
+    Got some creativity going
+
+commit 57ef86460b4754377df38177ca5dd2a1b42a7bba
+Author: nRagos <gchetty241@outlook.com>
+Date:   Mon Sep 9 13:09:25 2024 +0200
+
+    Working, no creativity yet
+
+commit 311c26b6e1a57d2af8c7d294151d6f015aa94049
+Author: nRagos <gchetty241@outlook.com>
+Date:   Sun Sep 8 17:15:37 2024 +0200
+
+    I LOVE LIFE
+
+commit bc896c8d2f3f3973698e1e29b626d07ba05fb23d
+Author: nRagos <gchetty241@outlook.com>
+Date:   Sat Sep 7 23:14:13 2024 +0200
+
+    What is life
+
+commit 07795348f6bbbc2fa817f590a4bc32f4dbc0022e
+Author: nRagos <gchetty241@outlook.com>
+Date:   Fri Sep 6 22:23:41 2024 +0200
+
+    testing spinning
+
+commit 21cacff42d181725b6b4af7bb74589aef4949a9e
+Author: nRagos <gchetty241@outlook.com>
+Date:   Fri Sep 6 16:43:12 2024 +0200
+
+    Up till behaviour 4

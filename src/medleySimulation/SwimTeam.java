@@ -6,19 +6,13 @@ import medleySimulation.Swimmer.SwimStroke;
 
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.CyclicBarrier;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
 public class SwimTeam extends Thread {
 	
 	public static StadiumGrid stadium; //shared
-	public static final SwimStroke [] strok={SwimStroke.Backstroke, SwimStroke.Breaststroke, SwimStroke.Butterfly, SwimStroke.Freestyle};
-	public static AtomicInteger currentStroke= new AtomicInteger(0);
-	public static CyclicBarrier[] barriers={new CyclicBarrier(10), new CyclicBarrier(10),new CyclicBarrier(10), new CyclicBarrier(10)};//testing
 	 CountDownLatch[] latches;
 	CyclicBarrier barr;
-	public static CountDownLatch latch= new CountDownLatch(4);
-	public static CyclicBarrier bar= new CyclicBarrier(10);
 
 	private Swimmer [] swimmers;
 	private int teamNo; //team number 
@@ -41,9 +35,9 @@ public class SwimTeam extends Thread {
 		}
 	}
 
-	public void incStroke(){ //testing new
-		currentStroke.incrementAndGet();
-	}
+//	public void incStroke(){ //testing new
+//		currentStroke.incrementAndGet();
+//	}
 	public Swimmer[] getSwimmers(){
 		return swimmers;
 	}
@@ -71,7 +65,7 @@ public class SwimTeam extends Thread {
 //					latches[3].countDown();
 //					break;
 //			}
-				swimmers[s].start();
+				swimmers[s].start(); //starts swimmer threads
 
 			}
 
