@@ -5,14 +5,13 @@ package medleySimulation;
 
 import java.awt.*;
 import java.util.Random;
-import java.util.concurrent.CountDownLatch;
 
 
 public class Swimmer extends Thread {
 	
 	public static StadiumGrid stadium; //shared
 	private FinishCounter finish; //shared
-	private CountDownLatch[] latches;
+	private SwimTeam myTeam;
 
 
 	GridBlock currentBlock;
@@ -47,7 +46,7 @@ public class Swimmer extends Thread {
 	    private final SwimStroke swimStroke;
 	
 	//Constructor
-	Swimmer( int ID, int t, PeopleLocation loc, FinishCounter f, int speed, SwimStroke s, CountDownLatch[] lat) {
+	Swimmer( int ID, int t, PeopleLocation loc, FinishCounter f, int speed, SwimStroke s, SwimTeam myTeam) {
 		this.swimStroke = s;
 		this.ID=ID;
 		movingSpeed=speed; //range of speeds for swimmers
@@ -56,7 +55,7 @@ public class Swimmer extends Thread {
 		start = stadium.returnStartingBlock(team);
 		finish=f;
 		rand=new Random();
-		latches=lat;
+		this.myTeam= myTeam;
 	}
 	
 	//getter
@@ -148,22 +147,22 @@ public class Swimmer extends Thread {
 				case Backstroke:
 					enterStadium();
 //					goToStartingBlocks();
-					latches[0].countDown();
+					myTeam.latches[0].countDown();
 					break;
 				case Breaststroke:
-					latches[0].await();
+					myTeam.latches[0].await();
 					enterStadium();
 //					goToStartingBlocks();
-					latches[1].countDown();
+					myTeam.latches[1].countDown();
 					break;
 				case Butterfly:
-					latches[1].await();
+					myTeam.latches[1].await();
 					enterStadium();
 //					goToStartingBlocks();
-					latches[2].countDown();
+					myTeam.latches[2].countDown();
 					break;
 				case Freestyle:
-					latches[2].await();
+					myTeam.latches[2].await();
 					enterStadium();
 //					goToStartingBlocks();
 					break;
@@ -171,17 +170,19 @@ public class Swimmer extends Thread {
 
 			goToStartingBlocks();
 			if (this.getSwimStroke()==SwimStroke.Backstroke) {
-				latches[3].countDown();
+				myTeam.latches[3].countDown();
 			}
-			latches[3].await();
-			dive(); 
-				
+			myTeam.latches[3].await();
+
+			synchronized (MedleySimulation.teams[team]){
+			dive();
 			swimRace();
+			}
 			if(swimStroke.order==4) {
 				finish.finishRace(ID, team); // fnishline
 			}
 			else {
-				//System.out.println("Thread "+this.ID + " done " + currentBlock.getX()  + " " +currentBlock.getY() );			
+				//System.out.println("Thread "+this.ID + " done " + currentBlock.getX()  + " " +currentBlock.getY() );
 				exitPool();//if not last swimmer leave pool
 			}
 			

@@ -41,7 +41,8 @@ public class GridBlock {
 		
 	
 	//release a block
-	public  void release() {
+	public synchronized void release() {
+		notifyAll();
 		isOccupied.set(-1);
 	}
 	

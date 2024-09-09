@@ -8,11 +8,13 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MedleySimulation {
 	static final int numTeams=10;
 	static CountDownLatch[] latches= {new CountDownLatch(10), new CountDownLatch(10),new CountDownLatch(10),new CountDownLatch(10)};
 	static CyclicBarrier[] bar= new CyclicBarrier[10];
+	public AtomicBoolean[] cond= new AtomicBoolean[10];
    	static int frameX=300; //frame width
 	static int frameY=600;  //frame height
 	static int yLimit=400;
@@ -72,7 +74,6 @@ public class MedleySimulation {
 
 				//start teams, which start swimmers.
 				for (int i=0;i<numTeams;i++) {
-					bar[i]= new CyclicBarrier(2);
 					teams[i].start();
 				}
 
@@ -111,7 +112,8 @@ public class MedleySimulation {
 
 		teams = new SwimTeam[numTeams];
 		for (int i=0;i<numTeams;i++) {
-        	teams[i]=new SwimTeam(i, finishLine, peopleLocations, latches);
+			bar[i]= new CyclicBarrier(1);
+        	teams[i]=new SwimTeam(i, finishLine, peopleLocations, latches, bar[i]);
 		}
 		setupGUI(frameX, frameY);  //Start Panel thread - for drawing animation
 		

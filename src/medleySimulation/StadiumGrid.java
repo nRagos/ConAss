@@ -69,11 +69,12 @@ public class StadiumGrid {
 	//a person enters the stadium
 	public GridBlock enterStadium(PeopleLocation myLocation) throws InterruptedException  {
 			synchronized (this) {
-				while (!(entrance.get(myLocation.getID()))) {}//wait at entrace until entrance is free - spinning, not good
+				while (!(entrance.get(myLocation.getID()))) {entrance.wait();} //fixed spinning
+			}
 				myLocation.setLocation(entrance);
 				myLocation.setInStadium(true);
 				return entrance;
-			}
+
 	}
 	
 	//returns starting block for a team (the lane)
@@ -105,9 +106,10 @@ public class StadiumGrid {
 			newBlock = whichBlock(add_x+c_x,c_y); //try moving x only first
 		else 
 			newBlock= whichBlock(add_x+c_x,add_y+c_y);//try diagonal or y
-		
-		
-			while((!newBlock.get(myLocation.getID()))) {} //wait until block is free - but spinning is bad
+
+		synchronized (newBlock){
+			while((!newBlock.get(myLocation.getID()))) {newBlock.wait();}
+		}//wait until block is free - but spinning is bad
 			myLocation.setLocation(newBlock);
 			currentBlock.release(); //must release current block
 			return newBlock;
@@ -126,8 +128,9 @@ public GridBlock jumpTo(GridBlock currentBlock,int x, int y,PeopleLocation myLoc
 
 		GridBlock newBlock= whichBlock(x,y);//try diagonal or y
 		
-		
-			while((!newBlock.get(myLocation.getID()))) {}  //wait until block is free - but spinning, not good
+			synchronized (newBlock){
+			while((!newBlock.get(myLocation.getID()))) {newBlock.wait();}  //fixed spinning
+			}//wait until block is free - but spinning, not good
 			myLocation.setLocation(newBlock);		
 			currentBlock.release(); //must release current block
 			return newBlock;

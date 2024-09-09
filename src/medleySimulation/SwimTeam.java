@@ -14,7 +14,8 @@ public class SwimTeam extends Thread {
 	public static final SwimStroke [] strok={SwimStroke.Backstroke, SwimStroke.Breaststroke, SwimStroke.Butterfly, SwimStroke.Freestyle};
 	public static AtomicInteger currentStroke= new AtomicInteger(0);
 	public static CyclicBarrier[] barriers={new CyclicBarrier(10), new CyclicBarrier(10),new CyclicBarrier(10), new CyclicBarrier(10)};//testing
-	private CountDownLatch[] latches;
+	 CountDownLatch[] latches;
+	CyclicBarrier barr;
 	public static CountDownLatch latch= new CountDownLatch(4);
 	public static CyclicBarrier bar= new CyclicBarrier(10);
 
@@ -24,8 +25,9 @@ public class SwimTeam extends Thread {
 	
 	public static final int sizeOfTeam=4;
 	
-	SwimTeam( int ID, FinishCounter finish,PeopleLocation [] locArr, CountDownLatch [] lat ) {
+	SwimTeam( int ID, FinishCounter finish,PeopleLocation [] locArr, CountDownLatch [] lat,  CyclicBarrier barr ) {
 		this.teamNo=ID;
+		this.barr=barr;
 		latches=lat;
 		swimmers= new Swimmer[sizeOfTeam];
 	    SwimStroke[] strokes = SwimStroke.values();  // Get all enum constants
@@ -34,11 +36,11 @@ public class SwimTeam extends Thread {
 		for(int i=teamNo*sizeOfTeam,s=0;i<((teamNo+1)*sizeOfTeam); i++,s++) { //initialise swimmers in team
 			locArr[i]= new PeopleLocation(i,strokes[s].getColour());
 	      	int speed=(int)(Math.random() * (3)+30); //range of speeds 
-			swimmers[s] = new Swimmer(i,teamNo,locArr[i],finish,speed,strokes[s],latches); //hardcoded speed for now
+			swimmers[s] = new Swimmer(i,teamNo,locArr[i],finish,speed,strokes[s],this); //hardcoded speed for now
 		}
 	}
 
-	public void incStroke(){
+	public void incStroke(){ //testing new
 		currentStroke.incrementAndGet();
 	}
 
