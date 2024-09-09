@@ -66,6 +66,9 @@ public class Swimmer extends Thread {
 	
 	//getter
 	public   int getSpeed() { return movingSpeed; }
+	public void speedUp(){
+		movingSpeed= movingSpeed/4;
+	}
 
 	
 	public SwimStroke getSwimStroke() {

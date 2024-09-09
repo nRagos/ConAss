@@ -68,7 +68,7 @@ public class StadiumGrid {
 	
 	//a person enters the stadium
 	public GridBlock enterStadium(PeopleLocation myLocation) throws InterruptedException  {
-			synchronized (this) {
+			synchronized (entrance) {
 				while (!(entrance.get(myLocation.getID()))) {entrance.wait();} //fixed spinning
 			}
 				myLocation.setLocation(entrance);

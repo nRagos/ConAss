@@ -3,19 +3,15 @@
 package medleySimulation;
 
 import javax.swing.*;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.CyclicBarrier;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.stream.IntStream;
 
 public class MedleySimulation {
 	static final int numTeams=10;
 	static CountDownLatch[] latches= {new CountDownLatch(10), new CountDownLatch(10),new CountDownLatch(10),new CountDownLatch(10)};
-	static CyclicBarrier[] bar= new CyclicBarrier[10];
-	public AtomicBoolean[] cond= new AtomicBoolean[10];
-   	static int frameX=300; //frame width
+	static int frameX=300; //frame width
 	static int frameY=600;  //frame height
 	static int yLimit=400;
 	static int max=5;
@@ -31,7 +27,11 @@ public class MedleySimulation {
 	
 	static FinishCounter finishLine; //records who won
 	static CounterDisplay counterDisplay ; //threaded display of counter
-	
+	public static void speedUp(){
+		IntStream.range(0,10).parallel().forEach(i ->{
+			teams[i].speedUp();
+		});
+	}
 
 	//Method to setup all the elements of the GUI
 	public static void setupGUI(int frameX,int frameY) {
@@ -88,7 +88,17 @@ public class MedleySimulation {
 			      }
 			    });
 
+		JButton fastFB= new JButton("Fast Forward"); //speeds up all the swimmers
+			fastFB.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					speedUp();
+				}
+			});
+
+
 		b.add(startB);
+		b.add(fastFB);
 		b.add(endB);
 		g.add(b);
     	
@@ -112,8 +122,7 @@ public class MedleySimulation {
 
 		teams = new SwimTeam[numTeams];
 		for (int i=0;i<numTeams;i++) {
-			bar[i]= new CyclicBarrier(1);
-        	teams[i]=new SwimTeam(i, finishLine, peopleLocations, latches, bar[i]);
+        	teams[i]=new SwimTeam(i, finishLine, peopleLocations, latches);
 		}
 		setupGUI(frameX, frameY);  //Start Panel thread - for drawing animation
 		

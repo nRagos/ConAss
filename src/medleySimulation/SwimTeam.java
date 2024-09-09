@@ -7,6 +7,7 @@ import medleySimulation.Swimmer.SwimStroke;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 public class SwimTeam extends Thread {
 	
@@ -25,7 +26,7 @@ public class SwimTeam extends Thread {
 	
 	public static final int sizeOfTeam=4;
 	
-	SwimTeam( int ID, FinishCounter finish,PeopleLocation [] locArr, CountDownLatch [] lat,  CyclicBarrier barr ) {
+	SwimTeam( int ID, FinishCounter finish,PeopleLocation [] locArr, CountDownLatch [] lat) {
 		this.teamNo=ID;
 		this.barr=barr;
 		latches=lat;
@@ -43,7 +44,15 @@ public class SwimTeam extends Thread {
 	public void incStroke(){ //testing new
 		currentStroke.incrementAndGet();
 	}
+	public Swimmer[] getSwimmers(){
+		return swimmers;
+	}
 
+	public void speedUp(){
+		IntStream.range(0,4).parallel().forEach(i ->{
+			swimmers[i].speedUp();
+		});
+	}
 
 	public void run() {
 		try {
