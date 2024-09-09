@@ -88,7 +88,7 @@ public class MedleySimulation {
 			      }
 			    });
 
-		JButton fastFB= new JButton("Fast Forward"); //speeds up all the swimmers
+		JButton fastFB= new JButton("SpeedUp"); //speeds up all the swimmers
 			fastFB.addActionListener(new ActionListener() {
 				@Override
 				public void actionPerformed(ActionEvent e) {
